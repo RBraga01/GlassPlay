@@ -18,10 +18,16 @@
       "attribution": ["credits/#nevermore"], "license_status": "cleared"
     },
     {
-      "id": "christmas", "name": "Christmas", "theme": "Winter", "category": "Seasonal concept",
-      "summary": "A little wonder for the longest nights.", "status": "Concept", "directory": "experiences/christmas", "page": null,
-      "cover": "brand/season-christmas-1200.webp", "preview": null, "candidate": null, "targets": [], "install_url": null, "release_url": null, "download": null,
-      "attribution": ["credits/#glassplay"], "license_status": "concept_only"
+      "id": "christmas", "name": "DO NOT PRESS — Christmas Edition", "theme": "Winter", "category": "Interactive Christmas experience",
+      "summary": "A big red button, six little Christmas mishaps, and a festive finale.", "status": "Release candidate", "directory": "experiences/christmas", "page": "experiences/christmas/",
+      "cover": "brand/season-christmas-1200.webp", "preview": null,
+      "candidate": {"version": "rc3", "availability": "private_draft_only", "source_commit": "65513062cf26ae56d92f745a271719fa84b4cae6"},
+      "targets": [
+        {"name": "Windows + Raven Simulator (Raven Framework 1.0.6)", "validation": "host_validated", "availability": "not_offered", "label": "Private preview"},
+        {"name": "Raven Prism", "validation": "device_unverified", "availability": "not_offered", "label": "Not yet tested on the glasses"}
+      ],
+      "install_url": null, "release_url": null, "download": null,
+      "attribution": ["credits/#christmas"], "license_status": "owner_decision_pending"
     },
     {
       "id": "easter", "name": "Easter", "theme": "Spring", "category": "Seasonal concept",

@@ -7,7 +7,7 @@ function changed(change) {const doc=structuredClone(source);change(doc);return (
 test('real catalogue distinguishes preview from physical-device validation',()=>assert.equal(parseCatalogue(source).experiences[0].targets[1].validation,'device_unverified'));
 test('duplicate IDs rejected',()=>assert.throws(changed(d=>d.experiences.push(d.experiences[0]))));
 test('private draft cannot keep an install link',()=>assert.throws(changed(d=>{d.experiences[0].status='Release candidate';d.experiences[0].candidate.availability='private_draft_only';})));
-test('concept cannot claim a working page',()=>assert.throws(changed(d=>d.experiences[1].page='experiences/christmas/')));
+test('concept cannot claim a working page',()=>assert.throws(changed(d=>d.experiences.find(x=>x.status==='Concept').page='experiences/easter/')));
 test('unapproved media cannot gain public video',()=>assert.throws(changed(d=>d.experiences[0].preview.video='https://example.com/video.mp4')));
 test('released cannot mean private draft',()=>assert.throws(changed(d=>d.experiences[0].candidate.availability='private_draft_only')));
 test('released Nevermore offers the verified Windows/Simulator download, not Prism',()=>{const row=parseCatalogue(source).experiences[0];assert.equal(row.status,'Released');assert.deepEqual(row.targets.map(t=>[t.validation,t.availability]),[['host_validated','public_download'],['device_unverified','not_offered']]);assert(row.install_url.endsWith('/'+row.download.file));});
@@ -16,4 +16,15 @@ test('install link needs its recorded file, size and hash',()=>{assert.throws(ch
 test('download target cannot exist without an install link',()=>assert.throws(changed(d=>{const r=d.experiences[0];r.install_url=null;r.download=null;r.status='Release candidate';})));
 test('asset traversal rejected',()=>assert.throws(changed(d=>d.experiences[0].cover='../private/file.webp')));
 test('unknown device verification rejected',()=>assert.throws(changed(d=>d.experiences[0].targets[1].validation='probably_works')));
+test('candidate version cannot escape its release record directory',()=>assert.throws(changed(d=>d.experiences[0].candidate.version='../../secret')));
 test('future concepts need no fake download',()=>assert(parseCatalogue(source).experiences.filter(x=>x.status==='Concept').every(x=>x.install_url===null)));
+test('Christmas remains a private candidate with no device or public download claim',()=>{
+  const row=parseCatalogue(source).experiences.find(x=>x.id==='christmas');
+  assert.equal(row.status,'Release candidate');
+  assert.equal(row.page,'experiences/christmas/');
+  assert.equal(row.candidate.availability,'private_draft_only');
+  assert.equal(row.license_status,'owner_decision_pending');
+  assert.equal(row.install_url,null);
+  assert.equal(row.release_url,null);
+  assert(row.targets.some(t=>t.validation==='device_unverified' && t.availability==='not_offered'));
+});

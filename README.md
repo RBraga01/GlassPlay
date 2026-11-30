@@ -23,9 +23,13 @@ Verified on Windows with Raven Simulator and Raven Framework 1.0.6. Requires Pyt
 
 [Nevermore on the website](https://rbraga01.github.io/GlassPlay/experiences/nevermore/) · [Install guide](docs/release/INSTALLATION.md) · [Archived 1.0.0-rc.2 source preview](experiences/nevermore/README.md)
 
+## In preparation
+
+**[DO NOT PRESS — Christmas Edition](experiences/christmas/README.md)** is a private Windows/Raven Simulator release candidate. Physical Raven Prism has not been tested; no public download is offered yet.
+
 ## Coming later
 
-**Christmas · Easter · St. Patrick's Day**
+**Easter · St. Patrick's Day**
 
 *Planned experiences — not available to install.*
 

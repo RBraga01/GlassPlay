@@ -10,12 +10,13 @@
   sources, or Raven Framework redistribution.
 - Anonymous availability gate passed: release page and asset reachable without
   authentication, SHA-256 matched, extraction and `verify_release.py` PASS.
-- `config/publication.json`: `application.approved=true`, `framework_included=false`,
+- `config/publication.json`: `applications.nevermore.approved=true`, `framework_included=false`,
   `framework_permission=null` (no Raven permission is claimed).
 - Physical Prism: **DEVICE-UNVERIFIED**. Raven's official third-party Framework/deployment
   process remains pending on Raven's side.
 
-The sections below are the historical record before the release.
+The sections below are the historical record before the release; references to
+the former single `application` policy field describe that earlier schema.
 
 ---
 
