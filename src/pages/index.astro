@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Arrow from '../components/Arrow.astro';
 import MediaPlayer from '../components/MediaPlayer.astro';
-import {nevermore, concepts, url} from '../lib/catalogue';
+import {nevermore, seasons, url} from '../lib/catalogue';
 // Season concept art: the catalogue cover is the 1200w variant; siblings share its name.
 const art = (cover: string, variant: string) => url(cover.replace(/-1200\.webp$/, `-${variant}.webp`));
 const mobileSet = (cover: string) => `${art(cover, 'mobile-660')} 660w, ${art(cover, 'mobile-1000')} 1000w`;
@@ -15,7 +15,7 @@ const seasonAlt: Record<string, string> = {
   'st-patricks': 'Concept art: smart glasses on a wooden table by a rainy window, with a little sprite running off with a coin, a rainbow, four-leaf clovers and a pot of gold.',
 };
 ---
-<Layout title="GlassPlay — Interactive Experiences for AR Smart Glasses" description="A little magic, right before your eyes. Discover seasonal interactive experiences for AR smart glasses, beginning with Nevermore, a Halloween haunting.">
+<Layout title="GlassPlay — Interactive Experiences for AR Smart Glasses" description="A little magic, right before your eyes. Discover seasonal interactive experiences for AR smart glasses, including DO NOT PRESS for Christmas and Nevermore for Halloween.">
   <section class="home-hero" aria-labelledby="hero-title">
     <picture class="hero-art">
       <source media="(max-width: 760px)" srcset={`${url('brand/glassplay-hero-mobile-560.webp')} 560w, ${url('brand/glassplay-hero-mobile-840.webp')} 840w, ${url('brand/glassplay-hero-mobile-1100.webp')} 1100w`} sizes="100vw" width="1100" height="783" />
@@ -25,7 +25,7 @@ const seasonAlt: Record<string, string> = {
       <h1 id="hero-title"><span class="wordmark">Glass<span>Play</span></span> <span class="hero-tagline">A little magic, right before your eyes.</span></h1>
       <p class="hero-kicker">The playful side of smart glasses.</p>
       <p class="hero-summary">Small experiences and mini-games that turn everyday moments into something unexpected.</p>
-      <a class="button" href={url(nevermore.page!)}>Discover {nevermore.name}<Arrow /></a>
+      <a class="button" href={url("experiences/christmas/")}>DO NOT PRESS · Christmas preview <Arrow /></a>
     </div>
   </section>
   <section class="experience-section wrap" id="experiences" aria-labelledby="experience-heading">
@@ -34,11 +34,11 @@ const seasonAlt: Record<string, string> = {
     <div class="experience-note"><span>Halloween for AR smart glasses · Two ways to play</span><span>Free download for Windows</span></div>
   </section>
   <section class="seasons-section wrap" aria-labelledby="seasons-heading">
-    <div class="section-intro"><h2 id="seasons-heading">A world for<br /><span>every season.</span></h2><p>New worlds are taking shape. These are future concepts, with a little room left for surprise.</p></div>
+    <div class="section-intro"><h2 id="seasons-heading">A world for<br /><span>every season.</span></h2><p>A little Christmas mischief is here, with room left for future surprises.</p></div>
     {/* Without JavaScript the deferred art is hidden and the <noscript> art is shown instead. */}
     <noscript><style is:inline>.season-art[data-deferred]{display:none}</style></noscript>
     <div class="season-list">
-      {concepts.map(item => (
+      {seasons.map(item => (
         <article class="season season-banner">
           {/* Deferred until the page has loaded, so the banners never compete with the hero (LCP). */}
           <picture class="season-art" data-deferred>
@@ -49,7 +49,7 @@ const seasonAlt: Record<string, string> = {
             <source media="(max-width: 760px)" srcset={mobileSet(item.cover)} sizes="calc(100vw - 40px)" width="1112" height="780" />
             <img src={url(item.cover)} srcset={desktopSet(item.cover)} sizes={desktopSizes} width="1672" height="941" loading="lazy" decoding="async" alt={seasonAlt[item.id]} />
           </picture></noscript>
-          <div class="season-info"><h3>{item.name}</h3><span class="small-label">Coming soon · Concept</span><p>{item.summary}</p></div>
+          <div class="season-info"><h3>{item.name}</h3><span class="small-label">{item.status === 'Concept' ? 'Coming soon · Concept' : 'Free · Developer preview'}</span><p>{item.summary}</p>{item.page && <a class="text-link" href={url(item.page)}>Discover {item.name} <Arrow /></a>}</div>
         </article>
       ))}
     </div>

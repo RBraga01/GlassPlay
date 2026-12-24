@@ -1,0 +1,3 @@
+# DO NOT PRESS — Christmas Developer Preview
+
+On 2026-12-24 the owner authorized free personal-use/testing distribution through GlassPlay, including rendered Midnight Post assets, no commercial redistribution. The immutable public release record is [christmas-rc3-preview.json](../../releases/christmas-rc3-preview.json). The original project stays private. The prior 30 November private candidate remains archived; runtime and assets are unchanged, only release documents and ZIP manifest updated. Physical Prism remains DEVICE-UNVERIFIED; app credentials and framework excluded. No new promotional media added.

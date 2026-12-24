@@ -2,13 +2,14 @@ import { z } from 'zod';
 const localPath = z.string().min(1).refine(v => !v.startsWith('/') && !v.includes('..') && !v.includes('\\') && !v.includes(':'), 'Expected a safe relative site path');
 const httpsUrl = z.url().refine(v => v.startsWith('https://'), 'Use HTTPS');
 const download = z.object({file: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/), bytes: z.number().int().positive(), sha256: z.string().regex(/^[a-f0-9]{64}$/)}).strict();
+const releaseVersion = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9.+_-]*$/).refine(v => !v.includes('..'), 'Expected a safe release version');
 const experience = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   name: z.string().min(1), theme: z.string().min(1), category: z.string().min(1), summary: z.string().min(1),
   status: z.enum(['Concept', 'In development', 'Preview', 'Release candidate', 'Pilot', 'Released']),
   directory: localPath, page: localPath.nullable(), cover: localPath,
   preview: z.object({poster: localPath, video: httpsUrl.nullable(), publication: z.enum(['held','approved'])}).strict().nullable(),
-  candidate: z.object({version: z.string().min(1), availability: z.enum(['private_draft_only','public']), source_commit: z.string().regex(/^[a-f0-9]{40}$/)}).strict().nullable(),
+  candidate: z.object({version: releaseVersion, availability: z.enum(['private_draft_only','public']), source_commit: z.string().regex(/^[a-f0-9]{40}$/)}).strict().nullable(),
   // Availability (can it be downloaded for this target?) is separate from validation (was it tested there?).
   targets: z.array(z.object({name: z.string().min(1), validation: z.enum(['host_validated','device_unverified','device_validated']), availability: z.enum(['public_download','not_offered']), label: z.string().min(1)}).strict()),
   install_url: httpsUrl.nullable(), release_url: httpsUrl.nullable(), download: download.nullable(),

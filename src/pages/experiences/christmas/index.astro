@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import {catalogue, url} from '../../../lib/catalogue';
+const christmas = catalogue.experiences.find(item => item.id === 'christmas')!;
+---
+<Layout title="DO NOT PRESS — Christmas Edition | GlassPlay" description="Small, weird things happen at Christmas when you press the big red button. Free Christmas developer preview." path="experiences/christmas/">
+  <article class="reading-page wrap">
+    <a class="back-link" href={url('#experiences')}>← GlassPlay experiences</a>
+    <p class="small-label">Christmas · Free developer preview</p>
+    <h1>DO NOT PRESS.<br /><em>Go on, then.</em></h1>
+    <p>Small, weird things happen at Christmas when you press the big red button.</p>
+    <p>So please. Do not press it.</p>
+    <p>A little festive experience for smart glasses, set in the world of <em>Midnight Post</em>, a game currently in development.</p>
+    <p>Enjoy responsibly. Or don't. 🎁</p>
+    <p><a class="button" href={christmas.install_url!}>Download free Christmas preview</a></p>
+    <p class="small-label">About 67 MB · RC3 · <a href={christmas.release_url!}>Release notes and checksum</a></p>
+    <img src={url(christmas.cover)} width="1200" height="675" alt="Christmas concept art with smart glasses on a snowy windowsill" style="max-width:100%;height:auto;border-radius:12px" />
+    <p class="small-label">Seasonal concept artwork</p>
+    <section aria-labelledby="christmas-how"><h2 id="christmas-how">One press at a time.</h2><p>Unzip the preview and open <code>web/index.html</code> in your browser, or use Raven Simulator with Raven Framework 1.0.6 obtained separately. Look and hold, or click, to press the button. MUTE and REPLAY are there whenever you need them.</p></section>
+    <section aria-labelledby="christmas-availability"><h2 id="christmas-availability">For Raven Prism developers.</h2><p>Owners with their own authorized development credentials can experiment with the supplied app code. Physical Prism has not been tested; this is not a store-ready package, and device compatibility is not guaranteed. The ZIP includes setup instructions, license and asset credits. Raven Framework is not included.</p><p>Free for personal use and testing. No commercial redistribution. <a class="text-link" href={url('credits/#christmas')}>Read credits and release information</a></p></section>
+  </article>
+</Layout>

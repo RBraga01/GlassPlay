@@ -12,13 +12,46 @@
     "bundle_path": "media-bundles/nevermore-web-media.zip",
     "bundle_sha256": "850a4fab3d9b5c8b98a80befe52921765ca567c257a808af5a8001739fad7288"
   },
-  "application": {
-    "approved": true,
-    "approval_reference": "Owner (RBraga01) authorization, 2026-10-25: public release of Nevermore Halloween 1.1.0 (SOFT and HAUNTED) through GlassPlay; GitHub Release nevermore-v1.1.0. The private authorization record stays outside the package and this repository; the package states its SHA-256 (AUTHORIZATION.json).",
-    "code_license": "MIT (Nevermore LICENSE)",
-    "art_license": "Nevermore-specific artwork and media: All Rights Reserved (ASSET_LICENSES.md); third-party materials keep their own licenses (THIRD_PARTY_NOTICES.md, CREDITS.json)",
-    "framework_included": false,
-    "framework_permission": null,
-    "framework_notice": "Raven Framework is not included, redistributed or relicensed. Users obtain and use it separately under Raven Resonance's applicable terms (RAVEN_FRAMEWORK.md). No Raven Resonance approval is claimed."
+  "applications": {
+    "nevermore": {
+      "approved": true,
+      "approval_reference": "Owner (RBraga01) authorization, 2026-10-25: public release of Nevermore Halloween 1.1.0 (SOFT and HAUNTED) through GlassPlay; GitHub Release nevermore-v1.1.0. The private authorization record stays outside the package and this repository; the package states its SHA-256 (AUTHORIZATION.json).",
+      "code_license": "MIT (Nevermore LICENSE)",
+      "art_license": "Nevermore-specific artwork and media: All Rights Reserved (ASSET_LICENSES.md); third-party materials keep their own licenses (THIRD_PARTY_NOTICES.md, CREDITS.json)",
+      "framework_included": false,
+      "framework_permission": null,
+      "framework_notice": "Raven Framework is not included, redistributed or relicensed. Users obtain and use it separately under Raven Resonance's applicable terms (RAVEN_FRAMEWORK.md). No Raven Resonance approval is claimed.",
+      "approved_release": {
+        "version": "1.1.0",
+        "source_commit": "ffeaadd2f251c9dbc1ede18c574fd99e20b06c41",
+        "release_url": "https://github.com/RBraga01/GlassPlay/releases/tag/nevermore-v1.1.0",
+        "install_url": "https://github.com/RBraga01/GlassPlay/releases/download/nevermore-v1.1.0/Nevermore-Halloween-1.1.0.zip",
+        "download": {
+          "file": "Nevermore-Halloween-1.1.0.zip",
+          "bytes": 65190942,
+          "sha256": "f8b154d0cab073102b3604a01e297a6e4fe2134670f47739d5b3f937e6272937"
+        }
+      }
+    },
+    "christmas": {
+      "approved": true,
+      "approval_reference": "Owner (Ricardo Braga), explicit confirmation on 2026-12-24: free personal-use/testing Christmas developer preview, including the curated runtime code and rendered Midnight Post assets, distributed on GlassPlay; no commercial redistribution or original project/SDK publication.",
+      "code_license": "Copyright Ricardo Braga, 2026. Free personal use and testing; no commercial redistribution (LICENSE.txt). Third-party licenses preserved.",
+      "art_license": "Copyright Ricardo Braga, 2026. Free personal use and testing; no commercial redistribution (LICENSE.txt). Third-party licenses preserved.",
+      "framework_included": false,
+      "framework_permission": null,
+      "framework_notice": "Raven Framework is not included or relicensed; obtain and use separately under Raven Resonance's terms. No Raven approval or device support claimed.",
+      "approved_release": {
+        "version": "rc3-preview",
+        "source_commit": "65513062cf26ae56d92f745a271719fa84b4cae6",
+        "release_url": "https://github.com/RBraga01/GlassPlay/releases/tag/christmas-rc3-preview",
+        "install_url": "https://github.com/RBraga01/GlassPlay/releases/download/christmas-rc3-preview/DoNotPress-Christmas-rc3-Christmas-Preview.zip",
+        "download": {
+          "file": "DoNotPress-Christmas-rc3-Christmas-Preview.zip",
+          "bytes": 67447738,
+          "sha256": "bd418c9d63e9231907b55d6e6788910be3f0cdc050052b14de6d86728967d6ed"
+        }
+      }
+    }
   }
 }

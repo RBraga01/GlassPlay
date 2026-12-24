@@ -1,5 +1,16 @@
 # Website build and controlled publication
 
+Application permissions are recorded independently under
+`config/publication.json` as `applications.<experience-id>`. Each approved
+application pins its exact version, source commit, release and download URLs,
+file, size and SHA-256 in `approved_release`. Nevermore's approval applies only
+to Nevermore; the Christmas RC3 developer preview has its own owner approval and pinned release. Every
+public download must also match its own `releases/<id>-<version>.json` record.
+The publication checker permits only the reviewed non-download links in its
+`SITE_LINKS` set and explicitly approved application links; changing that set
+requires review of the site approval. Older launch notes below refer to the
+former single `application` field.
+
 Live GitHub Pages site: `https://rbraga01.github.io/GlassPlay/` (launched 2026-10-22). Astro uses `site: https://rbraga01.github.io` and `base: /GlassPlay`, including internal links, assets and canonical URLs, as described in the [official Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/). On 2026-10-25 the owner approved making this repository public after a security audit; the Nevermore development repository stays private.
 
 The owner approved the website launch and its media on 2026-10-22; see the launch record below. No workflow changes repository visibility, fetches private Nevermore release assets, or changes Pages settings.
@@ -74,11 +85,11 @@ The current publication checker explicitly requires GitHub Pages eligibility, an
 
 For the public artifacts repository option, transfer only the checked `dist/` contents and required website notices after site/media approval. Never copy repository history, `experiences/nevermore/app/`, `.private/`, source models, reports or the application ZIP. A different repository name changes the Pages path, so rebuild for that destination before publishing. This is an owner-approved publication of static artifacts, with reuse terms recorded separately; it is not a source visibility change.
 
-## Site-first scope for the Raven introduction
+## Historical site-first scope for the Raven introduction
 
 The intended Oct 28 introduction can present GlassPlay, an accurately labelled independent Nevermore Windows/Simulator demo, approved promotional visuals, credits and the working [RBraga01 public profile](https://github.com/RBraga01). The profile is the available public contact destination; no email address or separate contact site has been provided. It does not imply Raven endorsement or physical Prism testing.
 
-The owner must approve the final visual result, hosting destination, exact site revision and each promotional-media hash after the relevant rights review. Record website approval in `site` and promotional-media approval in `media` independently. Keep `application.approved=false`, `install_url=null` and `release_url=null` for this launch. A decision about publishing application source, its license, the ZIP or application SDK distribution can follow separately. Promotional use still needs its own applicable artwork/audio/SDK permissions. Current state: `site` and `media` are approved (2026-10-22); `application` remains `false`, and physical Prism remains `DEVICE-UNVERIFIED`.
+For that introduction, the owner was to approve the final visual result, hosting destination, exact site revision and each promotional-media hash after the relevant rights review. Website and promotional-media approval were recorded independently. The Nevermore application download was initially held and was approved separately on 2026-10-25. Physical Prism remains `DEVICE-UNVERIFIED`.
 
 ## Launch record
 

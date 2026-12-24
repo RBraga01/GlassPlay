@@ -4,7 +4,7 @@ Build a **simple, visual collection of interactive experiences for AR smart glas
 
 ## Nevermore state (2026-10-25)
 
-- **Released:** Nevermore Halloween 1.1.0 (SOFT and HAUNTED), GitHub Release `nevermore-v1.1.0` in this repository: `Nevermore-Halloween-1.1.0.zip` (65,190,942 bytes, SHA-256 `f8b154d0cab073102b3604a01e297a6e4fe2134670f47739d5b3f937e6272937`) and its `.sha256`. Record: `releases/nevermore-1.1.0.json`; catalogue and `config/publication.json` (`application.approved=true`) agree with it (`npm run check:catalogue`).
+- **Released:** Nevermore Halloween 1.1.0 (SOFT and HAUNTED), GitHub Release `nevermore-v1.1.0` in this repository: `Nevermore-Halloween-1.1.0.zip` (65,190,942 bytes, SHA-256 `f8b154d0cab073102b3604a01e297a6e4fe2134670f47739d5b3f937e6272937`) and its `.sha256`. Record: `releases/nevermore-1.1.0.json`; catalogue and `config/publication.json` (`applications.nevermore.approved=true`) agree with it (`npm run check:catalogue`).
 - The ZIP lives only as a release asset; never commit it. Raven Framework is not included (`framework_included=false`, `framework_permission=null`): the owner's distribution approval is not a Raven permission.
 - Physical Prism stays **DEVICE-UNVERIFIED**; never present the download as an official Prism installation.
 - GlassPlay became public on 2026-10-25 after a security audit; RBraga01/Nevermore stays private.
@@ -16,17 +16,22 @@ Build a **simple, visual collection of interactive experiences for AR smart glas
 - `v1.0.0-rc.2` ZIP, checksum, two demo videos, validation JSON and Raven handoff exist only as a **private draft GitHub Release** in Nevermore.
 - Host/Simulator PASS, real Prism **DEVICE-UNVERIFIED**.
 - Licensing decided: code MIT; Nevermore-specific artwork/media All Rights Reserved; CC0/Apache-2.0 upstream terms kept; Meshy paid-account attestation and Guardian/Bride/Chest Meshy Community CC0 remix links recorded.
-- External, not Nevermore defects: Raven's official public Framework/deployment process, Prism app identity/entitlements, physical Prism validation. Public application download stays held (`application.approved=false`).
+- At the time of this archived rc.2 preview, its public application download was held. Raven's official public Framework/deployment process, Prism app identity/entitlements and physical Prism validation remain separate matters.
+
+## Christmas developer preview (2026-12-24)
+
+- Owner approved the curated RC3 Christmas Developer Preview for free personal use and testing, with no commercial redistribution. Release and artifact are pinned in applications.christmas and releases/christmas-rc3-preview.json; no original Midnight Post sources, SDK, keys or development history are included.
+- Physical Prism remains **DEVICE-UNVERIFIED**. No store package or physical support claim. The authorization is separate from Nevermore and does not permit other assets or releases.
 
 ## Rules
 
 1. Never mirror Nevermore private history, archives, raw source media, tests from unrelated experiments, the LFS store or credentials. Curate by explicit release allowlist.
 2. Keep byte-identical source exports traceable; changes to Python runtime need separate engineering validation.
-3. The application ZIP is distributed only as the `nevermore-v1.1.0` release asset. The only approved public website media is the 19-file website bundle `media-bundles/nevermore-web-media.zip` (owner approval 2026-10-22, pinned in `config/publication.json` and `docs/media/manifest.json`). Do not add other MP4/WAV/model assets, the private-draft videos or the application ZIP without a new explicit decision.
+3. The Nevermore application ZIP is distributed only as the `nevermore-v1.1.0` release asset. The only approved public website media is the 19-file website bundle `media-bundles/nevermore-web-media.zip` (owner approval 2026-10-22, pinned in `config/publication.json` and `docs/media/manifest.json`). Do not add other MP4/WAV/model assets, the private-draft videos or another application ZIP without a new explicit decision.
 4. Never claim physical Prism validation without device test evidence.
 5. No invented install links or release statuses. Update root README, experience page and catalogue together.
 6. No speculative general launcher or complex architecture; add shared components when real second use exists.
-7. The owner approved the public website and its media on 2026-10-22 (Pages from this repository). On 2026-10-25 the owner approved making this repository public after a security audit; the Nevermore development repository stays private. Application downloads, code/art licensing and Raven Framework distribution remain unapproved (`application.approved=false`). Any change to approved media needs a new owner approval and manifest hash.
+7. The owner approved the public website and its media on 2026-10-22 (Pages from this repository). On 2026-10-25 the owner approved making this repository public after a security audit; the Nevermore development repository stays private. Each application's download, code/art terms and framework distribution scope need their own `applications.<experience-id>` record, pinned to its exact version, source, URLs, file, size and SHA-256. Nevermore's approval does not authorize another application. Any change to approved media needs a new owner approval and manifest hash.
 
 ## Website
 

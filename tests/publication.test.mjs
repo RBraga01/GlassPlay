@@ -26,7 +26,10 @@ function fixture(t, { review = false, media = false, site = false } = {}) {
   const policy = {
     site: { approved: site, approval_reference: site ? 'owner/site' : null, pages_eligibility_confirmed: site },
     media: { approved: media, approval_reference: media ? 'owner/media' : null, manifest_sha256: media ? sha(manifestBytes) : null, bundle_url: media ? 'https://example.com/approved.zip' : null, bundle_sha256: media ? 'b'.repeat(64) : null },
-    application: { approved: false, approval_reference: null, code_license: null, art_license: null, framework_included: false, framework_permission: null, framework_notice: null },
+    applications: {
+      nevermore: { approved: false, approval_reference: null, code_license: null, art_license: null, framework_included: false, framework_permission: null, framework_notice: null },
+      christmas: { approved: false, approval_reference: null, code_license: null, art_license: null, framework_included: false, framework_permission: null, framework_notice: null },
+    },
   };
   const mode = review ? 'review' : 'public';
   const directory = review ? '.private/site' : 'dist';
@@ -142,39 +145,79 @@ function withDownload(f) {
   row.candidate.availability = 'public'; row.license_status = 'cleared';
   return row;
 }
+const releasePin = row => ({ version: row.candidate.version, source_commit: row.candidate.source_commit,
+  release_url: row.release_url, install_url: row.install_url, download: structuredClone(row.download) });
+
+test('Nevermore approval does not authorize a different experience download', t => {
+  const f = fixture(t, { site: true });
+  const nevermore = withDownload(f);
+  Object.assign(f.policy.applications.nevermore, { approved: true, approval_reference: 'owner/nevermore', code_license: 'owner/code', art_license: 'owner/art', framework_notice: 'users obtain Raven Framework separately', approved_release: releasePin(nevermore) });
+  const christmas = f.options.catalogue.experiences.find(row => row.id === 'christmas');
+  Object.assign(christmas, {
+    status: 'Release candidate',
+    candidate: { version: 'rc3', availability: 'public', source_commit: '1'.repeat(40) },
+    install_url: 'https://example.com/DoNotPress.zip', release_url: 'https://example.com/christmas-release',
+    download: { file: 'DoNotPress.zip', bytes: 1, sha256: 'b'.repeat(64) }, license_status: 'cleared',
+  });
+  assert.throws(() => assertPublication(f.directory, f.options), /approval.*christmas/i);
+  Object.assign(f.policy.applications.christmas, { approved: true, approval_reference: 'owner/christmas', code_license: 'owner/code', art_license: 'owner/art', framework_notice: 'users obtain Raven Framework separately', approved_release: releasePin(christmas) });
+  assert.equal(assertPublication(f.directory, f.options).application_links, 4);
+  f.policy.applications.christmas.art_license = ' ';
+  assert.throws(() => assertPublication(f.directory, f.options), /code\/art terms.*christmas/i);
+});
+
+test('an approval cannot be reused for a different version or artifact', t => {
+  const f = fixture(t, { site: true });
+  const row = withDownload(f);
+  Object.assign(f.policy.applications.nevermore, {
+    approved: true, approval_reference: 'owner/nevermore', code_license: 'owner/code', art_license: 'owner/art',
+    framework_notice: 'users obtain Raven Framework separately',
+    approved_release: releasePin(row),
+  });
+  assert.equal(assertPublication(f.directory, f.options).application_links, 2);
+  row.candidate.source_commit = '1'.repeat(40);
+  row.install_url = 'https://example.com/DoNotPress.zip';
+  row.release_url = 'https://example.com/christmas-release';
+  row.download = { file: 'DoNotPress.zip', bytes: 42, sha256: 'b'.repeat(64) };
+  assert.throws(() => assertPublication(f.directory, f.options), /approved release.*nevermore/i);
+});
 
 test('application download requires its own approval and code/art terms', t => {
   const f = fixture(t, { site: true });
-  withDownload(f);
+  const row = withDownload(f);
   assert.throws(() => assertPublication(f.directory, f.options), /Application downloads/);
-  Object.assign(f.policy.application, { approved: true, approval_reference: 'owner/release', code_license: 'owner/code', art_license: 'owner/art', framework_notice: 'users obtain Raven Framework separately' });
+  Object.assign(f.policy.applications.nevermore, { approved: true, approval_reference: 'owner/release', code_license: 'owner/code', art_license: 'owner/art', framework_notice: 'users obtain Raven Framework separately', approved_release: releasePin(row) });
   assert.equal(assertPublication(f.directory, f.options).application_links, 2);
-  f.policy.application.art_license = ' ';
+  f.policy.applications.nevermore.art_license = ' ';
   assert.throws(() => assertPublication(f.directory, f.options), /code\/art terms/);
 });
 
 test('owner distribution approval is not Raven Framework permission', t => {
   const f = fixture(t, { site: true });
-  withDownload(f);
-  Object.assign(f.policy.application, { approved: true, approval_reference: 'owner/release', code_license: 'owner/code', art_license: 'owner/art' });
+  const row = withDownload(f);
+  Object.assign(f.policy.applications.nevermore, { approved: true, approval_reference: 'owner/release', code_license: 'owner/code', art_license: 'owner/art', approved_release: releasePin(row) });
   // A package without the framework needs no Raven permission, but must say users obtain it separately.
   assert.throws(() => assertPublication(f.directory, f.options), /obtain it separately/);
-  f.policy.application.framework_notice = 'users obtain Raven Framework separately';
-  assert.equal(f.policy.application.framework_permission, null);
+  f.policy.applications.nevermore.framework_notice = 'users obtain Raven Framework separately';
+  assert.equal(f.policy.applications.nevermore.framework_permission, null);
   assert.equal(assertPublication(f.directory, f.options).application_links, 2);
   // Bundling the framework would need Raven's own permission; the owner's approval does not cover it.
-  f.policy.application.framework_included = true;
+  f.policy.applications.nevermore.framework_included = true;
   assert.throws(() => assertPublication(f.directory, f.options), /Raven permission/);
-  delete f.policy.application.framework_included;
+  delete f.policy.applications.nevermore.framework_included;
   assert.throws(() => assertPublication(f.directory, f.options), /whether Raven Framework is included/);
 });
 
 test('the real policy offers the download without claiming Raven permission', () => {
   const policy = JSON.parse(readFileSync(new URL('../config/publication.json', import.meta.url), 'utf8'));
-  assert.equal(policy.application.approved, true);
-  assert.equal(policy.application.framework_included, false);
-  assert.equal(policy.application.framework_permission, null);
-  assert.match(policy.application.framework_notice, /not included/);
+  assert.equal(policy.applications.nevermore.approved, true);
+  assert.equal(policy.applications.nevermore.framework_included, false);
+  assert.equal(policy.applications.nevermore.framework_permission, null);
+  assert.match(policy.applications.nevermore.framework_notice, /not included/);
+  assert.equal(policy.applications.christmas.approved, true);
+  assert.equal(policy.applications.christmas.framework_included, false);
+  assert.equal(policy.applications.christmas.framework_permission, null);
+  assert.match(policy.applications.christmas.framework_notice, /not included/);
 });
 
 test('external private media or unapproved ZIP links cannot hide in HTML', t => {
@@ -183,6 +226,67 @@ test('external private media or unapproved ZIP links cannot hide in HTML', t => 
   assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved media/);
   f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><a href="https://example.com/private.zip">Download</a></html>');
   assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /application download/);
+});
+
+test('a private release page cannot be linked without its own approval', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><a href="https://github.com/RBraga01/DO-NOT-PRESS-Christmas/releases/tag/rc3-simulator-preview">Release</a></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved application download/i);
+});
+
+test('unapproved links cannot hide behind browser URL syntax or external sharing hosts', t => {
+  const f = fixture(t);
+  for (const link of [
+    '<a href="https://github.com/RBraga01/DO-NOT-PRESS-Christmas/release&#115;/tag/rc3">release</a>',
+    '<a href="https://github.com:443/RBraga01/DO-NOT-PRESS-Christmas/releases/tag/rc3">release</a>',
+    '<a href="https://example.com/DoNotPress&#46;zip">archive</a>',
+    '<a href=https://example.com/DoNotPress.zip download>archive</a>',
+    '<a href="https://codeload.github.com/RBraga01/DO-NOT-PRESS-Christmas/zip/6551306">archive</a>',
+    '<a href="https://drive.google.com/file/d/example/view">shared file</a>',
+  ]) {
+    f.put('dist/index.html', `<html><meta name="robots" content="index, follow">${link}</html>`);
+    assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved (?:application download|external link)/i, link);
+  }
+});
+
+test('only explicitly approved external links are allowed', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><a href="https://github.com/RBraga01">Creator</a></html>');
+  assert.equal(assertBuildBoundary(f.directory, f.mode, f.options).application_links, 0);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><img src="https://example.com/image.png"></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved external link/i);
+});
+
+test('site-link configuration cannot authorize an unapproved application artifact', t => {
+  const f = fixture(t);
+  const url = 'https://codeload.github.com/RBraga01/DO-NOT-PRESS-Christmas/zip/6551306';
+  f.policy.site.external_links = [url];
+  f.put('dist/index.html', `<html><meta name="robots" content="index, follow"><a href="${url}">Download</a></html>`);
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved external link/i);
+});
+
+test('noscript fallback cannot hide an unapproved link', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><noscript><a href="https://codeload.github.com/RBraga01/DO-NOT-PRESS-Christmas/zip/6551306">Download</a></noscript></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /unapproved external link/i);
+});
+
+test('automatic HTML redirects cannot bypass approved destinations', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><meta http-equiv="refresh" content="0;url=https://drive.google.com/file/d/example/view"></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /redirect/i);
+});
+
+test('embedded HTML cannot hide unapproved destinations', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><iframe srcdoc="&lt;a href=&quot;https://drive.google.com/file/d/example/view&quot;&gt;Download&lt;/a&gt;"></iframe></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /embedded HTML/i);
+});
+
+test('embedded objects cannot load unapproved content', t => {
+  const f = fixture(t);
+  f.put('dist/index.html', '<html><meta name="robots" content="index, follow"><object data="https://drive.google.com/file/d/example/view"></object></html>');
+  assert.throws(() => assertBuildBoundary(f.directory, f.mode, f.options), /embedded object/i);
 });
 
 test('unsafe protocols and credential-bearing bundle URLs fail closed', () => {

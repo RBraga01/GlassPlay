@@ -23,9 +23,19 @@ Verified on Windows with Raven Simulator and Raven Framework 1.0.6. Requires Pyt
 
 [Nevermore on the website](https://rbraga01.github.io/GlassPlay/experiences/nevermore/) · [Install guide](docs/release/INSTALLATION.md) · [Archived 1.0.0-rc.2 source preview](experiences/nevermore/README.md)
 
+## Christmas: DO NOT PRESS
+
+**[DO NOT PRESS — Christmas Edition](https://rbraga01.github.io/GlassPlay/experiences/christmas/)**
+
+Small, weird things happen at Christmas when you press the big red button. So please. Do not press it.
+
+**[Download the free Christmas Developer Preview](https://github.com/RBraga01/GlassPlay/releases/download/christmas-rc3-preview/DoNotPress-Christmas-rc3-Christmas-Preview.zip)** (about 67 MB) · [Release notes and checksum](https://github.com/RBraga01/GlassPlay/releases/tag/christmas-rc3-preview)
+
+Browser and Windows/Raven Simulator tested. Physical Raven Prism has not been tested; authorized Prism developers may experiment at their own discretion. Free personal use and testing; no commercial redistribution. Raven Framework is obtained separately.
+
 ## Coming later
 
-**Christmas · Easter · St. Patrick's Day**
+**Easter · St. Patrick's Day**
 
 *Planned experiences — not available to install.*
 

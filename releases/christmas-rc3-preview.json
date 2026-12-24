@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "experience": "christmas",
+  "name": "DO NOT PRESS — Christmas Edition",
+  "version": "rc3-preview",
+  "source_commit": "65513062cf26ae56d92f745a271719fa84b4cae6",
+  "source_repository_visibility": "private",
+  "release_tag": "christmas-rc3-preview",
+  "release_url": "https://github.com/RBraga01/GlassPlay/releases/tag/christmas-rc3-preview",
+  "asset": {
+    "file": "DoNotPress-Christmas-rc3-Christmas-Preview.zip",
+    "bytes": 67447738,
+    "sha256": "bd418c9d63e9231907b55d6e6788910be3f0cdc050052b14de6d86728967d6ed",
+    "url": "https://github.com/RBraga01/GlassPlay/releases/download/christmas-rc3-preview/DoNotPress-Christmas-rc3-Christmas-Preview.zip",
+    "checksum_file": "DoNotPress-Christmas-rc3-Christmas-Preview.zip.sha256"
+  },
+  "authorization_statement": {
+    "date": "2026-12-24",
+    "scope": "Owner-approved free personal use/testing and rendered Midnight Post assets; no commercial redistribution; no original development repository or framework."
+  },
+  "validation": {
+    "host": "Windows / Raven Simulator, Raven Framework 1.0.6",
+    "prior_rc3": "57 tests reported; full simulator/browser sequence and clean extracted-package tests reported in Nov 2026",
+    "final_package": "All 75 runtime and asset file hashes unchanged from prior verified curated candidate; full ZIP CRC and file manifest checked; documentation/license changed only.",
+    "physical_prism": "DEVICE-UNVERIFIED"
+  },
+  "framework": "Raven Framework is not included or relicensed; obtain and use separately under Raven Resonance's terms. No Raven approval or device support claimed.",
+  "licenses": {
+    "code": "Copyright Ricardo Braga, 2026. Free personal use and testing; no commercial redistribution (LICENSE.txt). Third-party licenses preserved.",
+    "assets": "Copyright Ricardo Braga, 2026. Free personal use and testing; no commercial redistribution (LICENSE.txt). Third-party licenses preserved.",
+    "third_party": "Respective licenses"
+  }
+}
