@@ -18,13 +18,14 @@ test('asset traversal rejected',()=>assert.throws(changed(d=>d.experiences[0].co
 test('unknown device verification rejected',()=>assert.throws(changed(d=>d.experiences[0].targets[1].validation='probably_works')));
 test('candidate version cannot escape its release record directory',()=>assert.throws(changed(d=>d.experiences[0].candidate.version='../../secret')));
 test('future concepts need no fake download',()=>assert(parseCatalogue(source).experiences.filter(x=>x.status==='Concept').every(x=>x.install_url===null)));
-test('Christmas remains a private candidate with no device or public download claim',()=>{
+test('Christmas offers its authorized developer preview without a device support claim',()=>{
   const row=parseCatalogue(source).experiences.find(x=>x.id==='christmas');
-  assert.equal(row.status,'Release candidate');
+  assert.equal(row.status,'Preview');
   assert.equal(row.page,'experiences/christmas/');
-  assert.equal(row.candidate.availability,'private_draft_only');
-  assert.equal(row.license_status,'owner_decision_pending');
-  assert.equal(row.install_url,null);
-  assert.equal(row.release_url,null);
+  assert.equal(row.candidate.availability,'public');
+  assert.equal(row.license_status,'cleared');
+  assert(row.install_url.endsWith('/'+row.download.file));
+  assert(row.release_url.includes('/christmas-rc3-preview'));
+  assert(row.targets.some(t=>t.validation==='host_validated' && t.availability==='public_download'));
   assert(row.targets.some(t=>t.validation==='device_unverified' && t.availability==='not_offered'));
 });

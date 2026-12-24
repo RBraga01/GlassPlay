@@ -18,10 +18,10 @@ Build a **simple, visual collection of interactive experiences for AR smart glas
 - Licensing decided: code MIT; Nevermore-specific artwork/media All Rights Reserved; CC0/Apache-2.0 upstream terms kept; Meshy paid-account attestation and Guardian/Bride/Chest Meshy Community CC0 remix links recorded.
 - At the time of this archived rc.2 preview, its public application download was held. Raven's official public Framework/deployment process, Prism app identity/entitlements and physical Prism validation remain separate matters.
 
-## Christmas candidate (2026-11-30)
+## Christmas developer preview (2026-12-24)
 
-- DO NOT PRESS — Christmas Edition rc3 is a private Windows/Raven Simulator candidate. No public download is approved, and physical Prism is **DEVICE-UNVERIFIED**. `applications.christmas.approved=false`; its catalogue download URLs remain null.
-- The village footage derives from the owner's Midnight Post project. Confirm the specific code/art terms and the underlying asset provenance before a public release. The existing Nevermore authorization does not cover this experience.
+- Owner approved the curated RC3 Christmas Developer Preview for free personal use and testing, with no commercial redistribution. Release and artifact are pinned in applications.christmas and releases/christmas-rc3-preview.json; no original Midnight Post sources, SDK, keys or development history are included.
+- Physical Prism remains **DEVICE-UNVERIFIED**. No store package or physical support claim. The authorization is separate from Nevermore and does not permit other assets or releases.
 
 ## Rules
 

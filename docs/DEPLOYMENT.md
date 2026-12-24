@@ -4,7 +4,7 @@ Application permissions are recorded independently under
 `config/publication.json` as `applications.<experience-id>`. Each approved
 application pins its exact version, source commit, release and download URLs,
 file, size and SHA-256 in `approved_release`. Nevermore's approval applies only
-to Nevermore; Christmas remains unapproved with no public download. Every
+to Nevermore; the Christmas RC3 developer preview has its own owner approval and pinned release. Every
 public download must also match its own `releases/<id>-<version>.json` record.
 The publication checker permits only the reviewed non-download links in its
 `SITE_LINKS` set and explicitly approved application links; changing that set

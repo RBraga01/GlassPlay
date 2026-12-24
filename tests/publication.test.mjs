@@ -214,7 +214,10 @@ test('the real policy offers the download without claiming Raven permission', ()
   assert.equal(policy.applications.nevermore.framework_included, false);
   assert.equal(policy.applications.nevermore.framework_permission, null);
   assert.match(policy.applications.nevermore.framework_notice, /not included/);
-  assert.equal(policy.applications.christmas.approved, false);
+  assert.equal(policy.applications.christmas.approved, true);
+  assert.equal(policy.applications.christmas.framework_included, false);
+  assert.equal(policy.applications.christmas.framework_permission, null);
+  assert.match(policy.applications.christmas.framework_notice, /not included/);
 });
 
 test('external private media or unapproved ZIP links cannot hide in HTML', t => {
